@@ -1,22 +1,43 @@
-import { type PropsWithChildren, useState } from "react";
-import "./accordion.scss"
+import { css } from "@emotion/css";
+import { type PropsWithChildren, useContext, useState } from "react";
+import { settingsContext } from "../../../colors/settingsContext";
+import { Button } from "../../inputs/button/Button";
 
 type Props = PropsWithChildren<{
-    label: string,
-    className?: string;
-}>
+	label: string;
+	className?: string;
+}>;
 
 export function Accordion({ label, children, className }: Props) {
-    const [isActive, setIsActive] = useState(false);
+	const [isActive, setIsActive] = useState(false);
+	const context = useContext(settingsContext);
 
-    const icon = isActive ? ">" : "v";
+	const cssClass = css`
+        .accordion-title {
+            display: block;  
+            width: 100%;
+            border: none;
+            text-align: start;
+            padding: ${context.paddingSize};
+            background-color: ${context.colors.primary};
+            color: ${context.colors.textPrimary};
+            font-size: ${context.fontSize} * ${context.fontRatio};
+            cursor: pointer;
+        }
+    `;
 
-    return (<div className={`accordion ${className ?? ""}`}>
-        <div className="accordion-title" onClick={() => setIsActive(active => !active)}>
-            {icon} {label}
-        </div>
-        {isActive && <div className="accordion-body">
-            {children}
-        </div>}
-    </div>);
+	const icon = isActive ? ">" : "v";
+
+	return (
+		<div className={`${cssClass} ${className ?? ""}`}>
+			<button
+                type="button"
+				className="accordion-title"
+				onClick={() => setIsActive((active) => !active)}
+			>
+				{icon} {label}
+			</button>
+			{isActive && <div className="accordion-body">{children}</div>}
+		</div>
+	);
 }

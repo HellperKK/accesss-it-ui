@@ -1,6 +1,7 @@
-import { type PropsWithChildren, useEffect, useRef } from "react";
+import { css } from "@emotion/css";
+import { type PropsWithChildren, useContext, useEffect, useRef } from "react";
+import { settingsContext } from "../../../colors/settingsContext";
 import { Button } from "../../inputs/button/Button";
-import "./modal.scss";
 
 type Props = PropsWithChildren<{
 	title: string;
@@ -24,10 +25,37 @@ export function Modal({ children, onClose, open, title, className }: Props) {
 		}
 	}, [open]);
 
+	const context = useContext(settingsContext);
+
+	const cssClass = css`
+		color: ${context.colors.textSurface};
+		background-color: ${context.colors.surface};
+		width: 75%;
+		height: 50%;
+		overflow-y: auto;
+		border: none;
+
+		.modal-title-bar {
+			font-size: calc(${context.fontSize} * ${context.fontRatio} * 1.5);
+			display: grid;
+			grid-template-areas: "title quit";
+			grid-template-columns: 1fr calc(30px + ${context.paddingSize} * 2);
+		}
+
+		.modal-title {
+			grid-area: title;
+			padding: ${context.paddingSize};
+		}
+
+		.modal-quit {
+			grid-area: quit;
+		}
+	`;
+
 	return (
 		<dialog
 			ref={ref}
-			className={`modal ${className ?? ""}`}
+			className={`${cssClass} ${className ?? ""}`}
 			onClose={(e) => {
 				e.preventDefault;
 				onClose();

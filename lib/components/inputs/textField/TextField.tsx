@@ -1,14 +1,32 @@
-import "./TextField.scss"
+import { css } from "@emotion/css";
+import { useContext } from "react";
+import { settingsContext } from "../../../colors/settingsContext";
 
 type Props = {
-  onChange: (value: string) => void,
-  value: string,
-  type?: string,
-  className?: string
-}
+	onChange: (value: string) => void;
+	value: string;
+	type?: string;
+	className?: string;
+};
 
-export function TextField(props: Props) {
-  const {onChange, value, className, type} = Object.assign({type: "text", className: ""}, props)
+export function TextField({ onChange, value, className, type }: Props) {
+	const context = useContext(settingsContext);
 
-  return <input type={type} value={value} className={`text-field ${className}`} onChange={e => onChange(e.target.value)}/>
+	const cssClass = css`
+    background-color: ${context.colors.surface};
+    color: ${context.colors.textSurface};
+    padding: ${context.paddingSize};
+    font-size: ${context.fontSize} * ${context.fontRatio};
+    margin: 4px;
+    border: 1px solid black;
+  `;
+
+	return (
+		<input
+			type={type}
+			value={value}
+			className={`${cssClass} ${className ?? ""}`}
+			onChange={(e) => onChange(e.target.value)}
+		/>
+	);
 }

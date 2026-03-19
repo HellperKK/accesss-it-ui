@@ -1,7 +1,6 @@
+import { css } from "@emotion/css";
 import type { PropsWithChildren } from "react";
 import { useContext, useState } from "react";
-import "./button.scss";
-import { css } from "@emotion/css";
 import { settingsContext } from "../../../colors/settingsContext";
 import { ignore } from "../../../utils/ignore";
 
@@ -23,7 +22,6 @@ export function Button({
 	const [isDisabled, setIsDisabled] = useState(false);
 
 	const cssClass = css`
-    .button {
     position: relative;
     font-size: calc(${context.fontSize} * ${context.fontRatio});
     background-color: ${context.colors.primary};
@@ -38,7 +36,7 @@ export function Button({
       cursor: not-allowed;
       opacity: 0.5;
     }
-  }`;
+  `;
 
 	return (
 		<button

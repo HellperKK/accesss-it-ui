@@ -1,11 +1,32 @@
-import "./colorPicker.scss"
+import { css } from "@emotion/css";
+import { useContext } from "react";
+import { settingsContext } from "../../../colors/settingsContext";
 
 type Props = {
-  className?: string,
-  value: string;
-  onChange: (value: string) => void
+	className?: string;
+	value: string;
+	onChange: (value: string) => void;
 };
 
-export function ColorPicker({ onChange, value, className}:Props) {
-  return <input type="color" value={value} className={`color-picker ${className ?? ""}`} onChange={e => onChange(e.target.value)}/>;
+export function ColorPicker({ onChange, value, className }: Props) {
+	const context = useContext(settingsContext);
+
+	const cssClass = css`
+    background-color: ${context.colors.primary};
+    color: ${context.colors.textPrimary};
+    padding: ${context.paddingSize};
+    margin: 4px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+  `;
+
+	return (
+		<input
+			type="color"
+			value={value}
+			className={`${cssClass} ${className ?? ""}`}
+			onChange={(e) => onChange(e.target.value)}
+		/>
+	);
 }

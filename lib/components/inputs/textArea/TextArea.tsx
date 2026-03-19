@@ -1,12 +1,32 @@
-import "./textArea.scss"
+import { css } from "@emotion/css";
+import { useContext } from "react";
+import { settingsContext } from "../../../colors/settingsContext";
 
 type Props = {
-  onChange: (value: string) => void
-  value: string
-  className?: string
-}
+	onChange: (value: string) => void;
+	value: string;
+	className?: string;
+};
 
-export function TextArea( {onChange, value, className}: Props) {
+export function TextArea({ onChange, value, className }: Props) {
+	const context = useContext(settingsContext);
 
-  return <textarea spellCheck="false" className={`text-area ${className ?? ""}`} value={value} onChange={e => onChange(e.target.value)}/>
+	const cssClass = css`
+    background-color: ${context.colors.surface};
+    color: ${context.colors.textSurface};
+    padding: ${context.paddingSize};
+    font-size: ${context.fontSize} * ${context.fontRatio};
+    margin: 4px;
+    border: 1px solid black;
+    resize: none;
+  `;
+
+	return (
+		<textarea
+			spellCheck="false"
+			className={`${cssClass} ${className ?? ""}`}
+			value={value}
+			onChange={(e) => onChange(e.target.value)}
+		/>
+	);
 }

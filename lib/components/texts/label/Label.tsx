@@ -12,14 +12,14 @@ export function Label({ children, width, className }: Props) {
 	const context = useContext(settingsContext);
 
 	const cssClass = css`
-        display: inline-block;
-        font-size: calc(${context.fontSize} * ${context.fontRatio});
-        margin: 0 4px;
-    `;
+		display: inline-block;
+		font-size: calc(${context.fontSize} * ${context.fontRatio});
+		margin: 0 4px;
+		width: ${width ?? "auto"};
+	`;
 
-	const style = { width: width ?? "auto" };
 	return (
-		<span style={style} className={`${cssClass} ${className ?? ""}`}>
+		<span className={`${cssClass} ${className ?? ""}`}>
 			{children}
 		</span>
 	);

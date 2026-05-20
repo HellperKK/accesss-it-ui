@@ -37,7 +37,7 @@ export function Range({ onChange, value, className, min, max, step }: Props) {
         height: 16px;
         width: 16px;
         border-radius: 3px;
-        background: ${context.colors.textPrimary};
+        background: contrast-color(${context.colors.primary});
         cursor: pointer;
         margin-top: -5px;
     }
@@ -47,7 +47,7 @@ export function Range({ onChange, value, className, min, max, step }: Props) {
         height: 16px;
         width: 16px;
         border-radius: 3px;
-        background: ${context.colors.textPrimary};
+        background: contrast-color(${context.colors.primary});
         cursor: pointer;
     }
 
@@ -56,7 +56,7 @@ export function Range({ onChange, value, className, min, max, step }: Props) {
         height: 16px;
         width: 16px;
         border-radius: 3px;
-        background: ${context.colors.textPrimary};
+        background: contrast-color(${context.colors.primary});
         cursor: pointer;
     }
 

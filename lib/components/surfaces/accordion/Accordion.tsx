@@ -1,7 +1,6 @@
 import { css } from "@emotion/css";
-import { type PropsWithChildren, useContext, useState } from "react";
+import { type PropsWithChildren, useContext } from "react";
 import { settingsContext } from "../../../colors/settingsContext";
-import { Button } from "../../inputs/button/Button";
 
 type Props = PropsWithChildren<{
 	label: string;
@@ -9,35 +8,50 @@ type Props = PropsWithChildren<{
 }>;
 
 export function Accordion({ label, children, className }: Props) {
-	const [isActive, setIsActive] = useState(false);
 	const context = useContext(settingsContext);
 
 	const cssClass = css`
-        .accordion-title {
-            display: block;  
+        details {
             width: 100%;
-            border: none;
-            text-align: start;
+        }
+
+        summary {
+            display: block;
+            width: 100%;
             padding: ${context.paddingSize};
             background-color: ${context.colors.primary};
             color: contrast-color(${context.colors.primary});
             font-size: calc(${context.fontSize} * ${context.fontRatio});
             cursor: pointer;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::before {
+            content: "▸";
+            display: inline-block;
+            width: 1em;
+            margin-right: 0.5em;
+        }
+
+        details[open] summary::before {
+            content: "▾";
+        }
+
+        .accordion-body {
+            padding: ${context.paddingSize};
         }
     `;
 
-	const icon = isActive ? ">" : "v";
-
 	return (
 		<div className={`${cssClass} ${className ?? ""}`}>
-			<button
-                type="button"
-				className="accordion-title"
-				onClick={() => setIsActive((active) => !active)}
-			>
-				{icon} {label}
-			</button>
-			{isActive && <div className="accordion-body">{children}</div>}
+			<details>
+				<summary>{label}</summary>
+				<div className="accordion-body">{children}</div>
+			</details>
 		</div>
 	);
 }

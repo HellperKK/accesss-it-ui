@@ -57,7 +57,7 @@ export function Modal({ children, onClose, open, title, className }: Props) {
 			ref={ref}
 			className={`${cssClass} ${className ?? ""}`}
 			onClose={(e) => {
-				e.preventDefault;
+				e.preventDefault();
 				onClose();
 			}}
 		>

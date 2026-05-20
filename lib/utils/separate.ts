@@ -1,15 +1,16 @@
-export function separate<A>(values: Array<A>, separator: () => A): Array<A> {
+export function separate<A>(
+	values: ReadonlyArray<A>,
+	separator: (index: number) => A,
+): Array<A> {
 	if (values.length === 0) {
 		return [];
 	}
 
-	const result: Array<A> = [];
-	// biome-ignore lint/style/noNonNullAssertion: safe non null assertion becasue of the length check above
-	result.push(values.shift()!);
+	const result: Array<A> = [values[0]];
 
-	for (const value of values) {
-		result.push(separator());
-		result.push(value);
+	for (let index = 1; index < values.length; index += 1) {
+		result.push(separator(index));
+		result.push(values[index]);
 	}
 
 	return result;

@@ -4,10 +4,10 @@ type Props = PropsWithChildren<{
 	title: string;
 }>;
 
-export function TabPannel({ children, title }: Props) {
+export function TabPannel({ children }: Props) {
 	return (
-		<div data-title={title} className="tab-pannel">
+		<>
 			{children}
-		</div>
+		</>
 	);
 }

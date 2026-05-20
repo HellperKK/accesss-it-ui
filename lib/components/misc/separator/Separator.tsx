@@ -13,7 +13,7 @@ export function Separator({ alignment, className }: Props) {
   const cssClass = css`
     background-color: contrast-color(${context.colors.primary});
 
-    &.vertival-separator {
+    &.vertical-separator {
       height: 80%;
       width: 1px;
     }
@@ -25,9 +25,9 @@ export function Separator({ alignment, className }: Props) {
     }
   `;
   if (alignment === "vertical") {
-    return <div className={`${cssClass} vertical-separator ${className ?? ""}`}></div>
+    return <hr className={`${cssClass} vertical-separator ${className ?? ""}`}></hr>
   }
   else {
-    return <div className={`${cssClass} horizontal-separator ${className ?? ""}`}></div>
+    return <hr className={`${cssClass} horizontal-separator ${className ?? ""}`}></hr>
   }
 }

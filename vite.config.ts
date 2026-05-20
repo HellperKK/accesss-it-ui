@@ -6,7 +6,7 @@ import { libInjectCss } from 'vite-plugin-lib-inject-css'
 
 // https://vite.dev/config/
 export default defineConfig({
-	plugins: [react(), libInjectCss(),dts({ include: ["lib"] })],
+	plugins: [react(), libInjectCss(), dts({ tsconfigPath: "tsconfig.lib.json", include: ["lib"] })],
 	build: {
 		rollupOptions: {
 			external: ["react", "react/jsx-runtime"],

@@ -10,14 +10,8 @@ type Props = PropsWithChildren<{
 export function Accordion({ label, children, className }: Props) {
 	const context = useContext(settingsContext);
 
-	const cssClass = css`
-        details {
-            width: 100%;
-        }
-
-        summary {
-            display: block;
-            width: 100%;
+	const cssClass = css`        
+        .accordion-summary {
             padding: ${context.paddingSize};
             background-color: ${context.colors.primary};
             color: contrast-color(${context.colors.primary});
@@ -26,18 +20,18 @@ export function Accordion({ label, children, className }: Props) {
             list-style: none;
         }
 
-        summary::-webkit-details-marker {
+        .accordion-summary::-webkit-details-marker {
             display: none;
         }
 
-        summary::before {
+        .accordion-summary::before {
             content: "▸";
             display: inline-block;
             width: 1em;
             margin-right: 0.5em;
         }
 
-        details[open] summary::before {
+        details[open] .accordion-summary::before {
             content: "▾";
         }
 
@@ -47,11 +41,9 @@ export function Accordion({ label, children, className }: Props) {
     `;
 
 	return (
-		<div className={`${cssClass} ${className ?? ""}`}>
-			<details>
-				<summary>{label}</summary>
-				<div className="accordion-body">{children}</div>
-			</details>
-		</div>
+		<details className={`${cssClass} ${className ?? ""}`}>
+			<summary className="accordion-summary">{label}</summary>
+			<div className="accordion-body">{children}</div>
+		</details>
 	);
 }

@@ -1,23 +1,22 @@
 import { css } from "@emotion/css";
-import type { PropsWithChildren } from "react";
-import { useContext, useState } from "react";
+import type { ButtonHTMLAttributes, ForwardedRef, PropsWithChildren } from "react";
+import { forwardRef, useContext, useState } from "react";
 import { settingsContext } from "../../../colors/settingsContext";
 import { ignore } from "../../../utils/ignore";
 
-type Props = PropsWithChildren<{
-	onClick?: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
-	className?: string;
-	type?: "button" | "submit" | "reset";
-	disabled?: boolean;
-}>;
+type Props = PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement>>;
 
-export function Button({
-	children,
-	onClick,
-	className,
-	type,
-	disabled,
-}: Props) {
+export const Button = forwardRef(function Button(
+	{
+		children,
+		onClick,
+		className,
+		type,
+		disabled,
+		...rest
+	}: Props,
+	ref: ForwardedRef<HTMLButtonElement>,
+) {
 	const context = useContext(settingsContext);
 	const [isDisabled, setIsDisabled] = useState(false);
 
@@ -40,8 +39,9 @@ export function Button({
 
 	return (
 		<button
+			ref={ref}
 			type={type ?? "button"}
-			disabled={disabled || isDisabled}
+			disabled={disabled}
 			className={`${cssClass} ${className ?? ""}`}
 			onClick={(e) => {
 				if (!isDisabled) {
@@ -50,8 +50,11 @@ export function Button({
 					setTimeout(() => setIsDisabled(() => false), context.clickDelay);
 				}
 			}}
+			{...rest}
 		>
 			{children}
 		</button>
 	);
-}
+});
+
+Button.displayName = "Button";

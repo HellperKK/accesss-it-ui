@@ -25,3 +25,5 @@ dist-ssr
 
 src
 **.tgz
+*storybook.log
+storybook-static

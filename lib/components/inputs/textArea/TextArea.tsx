@@ -13,7 +13,7 @@ export function TextArea({ onChange, value, className }: Props) {
 
 	const cssClass = css`
     background-color: ${context.colors.surface};
-    color: ${context.colors.textSurface};
+    color: contrast-color(${context.colors.surface});
     padding: ${context.paddingSize};
     font-size: ${context.fontSize} * ${context.fontRatio};
     margin: 4px;

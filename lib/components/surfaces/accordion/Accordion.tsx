@@ -20,8 +20,8 @@ export function Accordion({ label, children, className }: Props) {
             text-align: start;
             padding: ${context.paddingSize};
             background-color: ${context.colors.primary};
-            color: ${context.colors.textPrimary};
-            font-size: ${context.fontSize} * ${context.fontRatio};
+            color: contrast-color(${context.colors.primary});
+            font-size: calc(${context.fontSize} * ${context.fontRatio});
             cursor: pointer;
         }
     `;

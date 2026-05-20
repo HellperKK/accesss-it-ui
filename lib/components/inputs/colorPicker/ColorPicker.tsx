@@ -13,7 +13,7 @@ export function ColorPicker({ onChange, value, className }: Props) {
 
 	const cssClass = css`
     background-color: ${context.colors.primary};
-    color: ${context.colors.textPrimary};
+    color: contrast-color(${context.colors.primary});
     padding: ${context.paddingSize};
     margin: 4px;
     border: none;

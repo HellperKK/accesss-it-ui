@@ -9,11 +9,6 @@ export const lightTheme: Colors = {
 	surface: "#ffffff",
 	surfaceHover: "#e5e7eb",
 	error: "#dc2626",
-	textPrimary: "#0f172a",
-	textSecondary: "#4b5563",
-	textBackground: "#0f172a",
-	textSurface: "#0f172a",
-	textError: "#ffffff",
 };
 
 export const lightContrastTheme: Colors = {
@@ -25,11 +20,6 @@ export const lightContrastTheme: Colors = {
 	surface: "#ffffff",
 	surfaceHover: "#e5e7eb",
 	error: "#b91c1c",
-	textPrimary: "#000000",
-	textSecondary: "#111827",
-	textBackground: "#000000",
-	textSurface: "#000000",
-	textError: "#ffffff",
 };
 
 export const darkTheme: Colors = {
@@ -41,11 +31,6 @@ export const darkTheme: Colors = {
 	surface: "#020617",
 	surfaceHover: "#111827",
 	error: "#f87171",
-	textPrimary: "#e5e7eb",
-	textSecondary: "#9ca3af",
-	textBackground: "#e5e7eb",
-	textSurface: "#e5e7eb",
-	textError: "#fee2e2",
 };
 
 export const darkContrastTheme: Colors = {
@@ -57,9 +42,4 @@ export const darkContrastTheme: Colors = {
 	surface: "#000000",
 	surfaceHover: "#111827",
 	error: "#fca5a5",
-	textPrimary: "#ffffff",
-	textSecondary: "#e5e7eb",
-	textBackground: "#ffffff",
-	textSurface: "#ffffff",
-	textError: "#ffffff",
 };

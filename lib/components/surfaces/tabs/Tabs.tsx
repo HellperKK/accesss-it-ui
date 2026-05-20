@@ -20,13 +20,13 @@ export function Tabs({ children, className }: Props) {
       display: flex;
       flex-direction: row;
       background-color: ${context.colors.surface};
-      color: ${context.colors.textSurface};
-      border: 1px solid ${context.colors.textSurface};
+      color: contrast-color(${context.colors.surface});
+      border: 1px solid contrast-color(${context.colors.surface});
     }
 
     .tabs-link {
       background-color: ${context.colors.surface};
-      color: ${context.colors.textSurface};
+      color: contrast-color(${context.colors.surface});
       cursor: pointer;
       padding: ${context.paddingSize};
       font-size: calc(${context.fontSize} * ${context.fontRatio});
@@ -35,12 +35,12 @@ export function Tabs({ children, className }: Props) {
 
     .tabs-link-active {
       background-color: ${context.colors.primary};
-      color: ${context.colors.textPrimary};
+      color: contrast-color(${context.colors.primary});
     }
 
     .tabs-content {
       background-color: ${context.colors.surface};
-      color: ${context.colors.textSurface};
+      color: contrast-color(${context.colors.surface});
       padding: ${context.paddingSize};
     }
   `;

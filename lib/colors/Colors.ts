@@ -7,9 +7,4 @@ export type Colors = {
     surface: string;
     surfaceHover: string;
     error: string;
-    textPrimary: string;
-    textSecondary: string;
-    textBackground: string;
-    textSurface: string;
-    textError: string;
 };

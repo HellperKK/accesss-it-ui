@@ -25,7 +25,7 @@ export function Button({
     position: relative;
     font-size: calc(${context.fontSize} * ${context.fontRatio});
     background-color: ${context.colors.primary};
-    color: ${context.colors.textPrimary};
+    color: contrast-color(${context.colors.primary});
     padding: ${context.paddingSize};
     margin: 4px;
     border: none;

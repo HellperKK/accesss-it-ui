@@ -11,7 +11,7 @@ export function Separator({ alignment, className }: Props) {
   const context = useContext(settingsContext);
 
   const cssClass = css`
-    background-color: ${context.colors.textPrimary};
+    background-color: contrast-color(${context.colors.primary});
 
     &.vertival-separator {
       height: 80%;

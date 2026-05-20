@@ -28,7 +28,7 @@ export function Modal({ children, onClose, open, title, className }: Props) {
 	const context = useContext(settingsContext);
 
 	const cssClass = css`
-		color: ${context.colors.textSurface};
+		color: contrast-color(${context.colors.surface});
 		background-color: ${context.colors.surface};
 		width: 75%;
 		height: 50%;

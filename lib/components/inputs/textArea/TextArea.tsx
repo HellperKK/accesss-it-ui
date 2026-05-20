@@ -15,7 +15,7 @@ export function TextArea({ onChange, value, className }: Props) {
     background-color: ${context.colors.surface};
     color: contrast-color(${context.colors.surface});
     padding: ${context.paddingSize};
-    font-size: ${context.fontSize} * ${context.fontRatio};
+    font-size: calc(${context.fontSize} * ${context.fontRatio});
     margin: 4px;
     border: 1px solid black;
     resize: none;

@@ -2,16 +2,9 @@ import { css } from "@emotion/css";
 import { useContext } from "react";
 import { settingsContext } from "../../../colors/settingsContext";
 
-type Props = {
-	onChange: (value: number) => void;
-	value: number;
-	className?: string;
-	min?: number;
-	max?: number;
-	step?: number;
-};
+type Props = React.InputHTMLAttributes<HTMLInputElement>;
 
-export function Range({ onChange, value, className, min, max, step }: Props) {
+export function Range(props: Props) {
 	const context = useContext(settingsContext);
 
 	const cssClass = css`
@@ -107,13 +100,9 @@ export function Range({ onChange, value, className, min, max, step }: Props) {
 
 	return (
 		<input
+			{...props}
 			type="range"
-			min={min}
-			max={max}
-            step={step}
-			className={`${cssClass} ${className ?? ""}`}
-			value={value}
-			onChange={(e) => onChange(e.target.valueAsNumber)}
+			className={`${cssClass} ${props.className ?? ""}`}
 		/>
 	);
 }

@@ -12,11 +12,15 @@ export function ButtonGroup({ children, className }: Props) {
 	const context = useContext(settingsContext);
 
 	const cssClass = css`
-		display: flex;
+		display: inline-flex;
 		flex-direction: row;
 		align-items: center;
+		justify-content: flex-start;
+		width: fit-content;
+		max-width: 100%;
 		background-color: ${context.colors.primary};
 		height: calc(34px + ${context.paddingSize} * 2);
+		box-sizing: border-box;
   `;
 
 	return (

@@ -1,14 +1,10 @@
 import { css } from "@emotion/css";
-import { useContext } from "react";
+import { type InputHTMLAttributes, useContext } from "react";
 import { settingsContext } from "../../../colors/settingsContext";
 
-type Props = {
-	className?: string;
-	value: string;
-	onChange: (value: string) => void;
-};
+type Props = InputHTMLAttributes<HTMLInputElement>;
 
-export function ColorPicker({ onChange, value, className }: Props) {
+export function ColorPicker({ className, ...rest }: Props) {
 	const context = useContext(settingsContext);
 
 	const cssClass = css`
@@ -24,9 +20,8 @@ export function ColorPicker({ onChange, value, className }: Props) {
 	return (
 		<input
 			type="color"
-			value={value}
 			className={`${cssClass} ${className ?? ""}`}
-			onChange={(e) => onChange(e.target.value)}
+			{...rest}
 		/>
 	);
 }

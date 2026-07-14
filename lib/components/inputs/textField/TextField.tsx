@@ -1,15 +1,10 @@
 import { css } from "@emotion/css";
-import { useContext } from "react";
+import { type InputHTMLAttributes, useContext } from "react";
 import { settingsContext } from "../../../colors/settingsContext";
 
-type Props = {
-	onChange: (value: string) => void;
-	value: string;
-	type?: string;
-	className?: string;
-};
+type Props = InputHTMLAttributes<HTMLInputElement>;
 
-export function TextField({ onChange, value, className, type }: Props) {
+export function TextField({ className, ...rest }: Props) {
 	const context = useContext(settingsContext);
 
 	const cssClass = css`
@@ -23,10 +18,8 @@ export function TextField({ onChange, value, className, type }: Props) {
 
 	return (
 		<input
-			type={type}
-			value={value}
 			className={`${cssClass} ${className ?? ""}`}
-			onChange={(e) => onChange(e.target.value)}
+			{...rest}
 		/>
 	);
 }

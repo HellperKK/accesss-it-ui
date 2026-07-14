@@ -1,10 +1,10 @@
 import { css } from "@emotion/css";
-import { useContext } from "react";
+import { type InputHTMLAttributes, useContext } from "react";
 import { settingsContext } from "../../../colors/settingsContext";
 
-type Props = React.InputHTMLAttributes<HTMLInputElement>;
+type Props = InputHTMLAttributes<HTMLInputElement>;
 
-export function Range(props: Props) {
+export function Range({ className, ...rest }: Props) {
 	const context = useContext(settingsContext);
 
 	const cssClass = css`
@@ -100,9 +100,9 @@ export function Range(props: Props) {
 
 	return (
 		<input
-			{...props}
+			{...rest}
 			type="range"
-			className={`${cssClass} ${props.className ?? ""}`}
+			className={`${cssClass} ${className ?? ""}`}
 		/>
 	);
 }

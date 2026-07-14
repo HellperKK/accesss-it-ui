@@ -1,14 +1,10 @@
 import { css } from "@emotion/css";
-import { useContext } from "react";
+import { type InputHTMLAttributes, useContext } from "react";
 import { settingsContext } from "../../../colors/settingsContext";
 
-type Props = {
-	checked: boolean;
-	onChange: (value: boolean) => void;
-	className?: string;
-};
+type Props = InputHTMLAttributes<HTMLInputElement>;
 
-export function Toggle({ checked, onChange, className }: Props) {
+export function Toggle({ className, ...rest }: Props) {
 	const context = useContext(settingsContext);
 
 	const cssClass = css`
@@ -61,8 +57,7 @@ export function Toggle({ checked, onChange, className }: Props) {
 		<label className={`${cssClass} ${className}`}>
 			<input
 				type="checkbox"
-				checked={checked}
-				onChange={(e) => onChange(e.target.checked)}
+				{...rest}
 			/>
 			<span className="toggle-slider"></span>
 		</label>

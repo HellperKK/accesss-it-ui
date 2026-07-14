@@ -1,14 +1,10 @@
 import { css } from "@emotion/css";
-import { useContext } from "react";
+import { type TextareaHTMLAttributes, useContext} from "react";
 import { settingsContext } from "../../../colors/settingsContext";
 
-type Props = {
-	onChange: (value: string) => void;
-	value: string;
-	className?: string;
-};
+type Props = TextareaHTMLAttributes<HTMLTextAreaElement>;
 
-export function TextArea({ onChange, value, className }: Props) {
+export function TextArea({ className, ...rest }: Props) {
 	const context = useContext(settingsContext);
 
 	const cssClass = css`
@@ -25,8 +21,7 @@ export function TextArea({ onChange, value, className }: Props) {
 		<textarea
 			spellCheck="false"
 			className={`${cssClass} ${className ?? ""}`}
-			value={value}
-			onChange={(e) => onChange(e.target.value)}
+			{...rest}
 		/>
 	);
 }
